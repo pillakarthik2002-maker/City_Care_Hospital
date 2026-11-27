@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Request Appointment | CityCare Hospital{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-2">Request an Appointment</h1>
+                <p class="text-muted mb-4">
+                    Choose an available doctor, pick a future date and time, and share a brief reason for your visit.
+                </p>
+
+                <form method="post" novalidate>
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger" role="alert">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-3">
+                        <label for="{{ form.doctor.id_for_label }}" class="form-label">
+                            Doctor <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.doctor }}
+                        {% for error in form.doctor.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.appointment_datetime.id_for_label }}" class="form-label">
+                            Preferred Date &amp; Time <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.appointment_datetime }}
+                        <div class="form-text">Select a date and time in the future.</div>
+                        {% for error in form.appointment_datetime.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="{{ form.reason.id_for_label }}" class="form-label">
+                            Reason for Visit <span class="text-danger" aria-hidden="true">*</span>
+                        </label>
+                        {{ form.reason }}
+                        <div class="d-flex justify-content-between form-text">
+                            <span>Briefly describe your symptoms or question.</span>
+                            <span id="reason-char-count">0 / 500 characters</span>
+                        </div>
+                        {% for error in form.reason.errors %}
+                            <div class="text-danger small mt-1">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Submit Request</button>
+                        <a href="{% url 'appointments:list' %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

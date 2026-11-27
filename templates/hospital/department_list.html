@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Departments | CityCare Hospital{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">Medical Departments</h1>
+        <p class="text-muted mb-0">Select a department to see its description and available doctors.</p>
+    </div>
+</div>
+
+<div class="row g-3">
+    {% for department in departments %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-hover h-100 shadow-sm">
+                <div class="card-body d-flex flex-column">
+                    <h2 class="h5 card-title">{{ department.name }}</h2>
+                    <p class="card-text text-muted flex-grow-1">
+                        {{ department.description|default:"No description provided yet." }}
+                    </p>
+                    <a href="{% url 'hospital:department_detail' department.pk %}" class="btn btn-outline-primary btn-sm align-self-start">
+                        View Doctors
+                    </a>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">No active departments found.</div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

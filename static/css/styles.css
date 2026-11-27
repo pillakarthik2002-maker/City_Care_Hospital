@@ -1,0 +1,98 @@
+body {
+    background-color: #f4f7fb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd 0%, #0a4275 100%);
+    color: #ffffff;
+    border-radius: 0.75rem;
+}
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+}
+
+.card-hover {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08);
+}
+
+/* Registration & Auth Card Styling */
+.auth-card {
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.auth-sidebar {
+    background: linear-gradient(160deg, #0d6efd 0%, #083873 100%);
+    color: #ffffff;
+}
+
+.auth-badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+}
+
+.section-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #0d6efd;
+    margin-bottom: 0.75rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #334155;
+    font-size: 0.9rem;
+}
+
+.form-control {
+    border-color: #cbd5e1;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.8rem;
+}
+
+.form-control:focus {
+    border-color: #0d6efd;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.password-hints {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.82rem;
+    color: #475569;
+}
+
+.password-hints ul {
+    margin-bottom: 0;
+    padding-left: 1.15rem;
+}
+
+.form-text ul {
+    margin-bottom: 0;
+    padding-left: 1.25rem;
+}
